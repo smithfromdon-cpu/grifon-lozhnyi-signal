@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170f12">
+  <meta name="description" content="Пройди четыре эпизода интерактивного детектива о финансовой безопасности вместе с Грифоном.">
+  <title>Грифон. Ложный сигнал</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К игре</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M4 20 16 8m-5 5V8c2-4 5-5 10-5 0 7-4 11-10 11H8l2-4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h4l2-6 4 13 4-15 2 8h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3H4c-1 0-1 2 0 5 2 6 6 10 12 12 3 1 5 1 5 0v-3l-5-2-2 2c-3-1-6-4-7-7l2-2Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 4 3 8 8 10 5-2 8-6 8-10V6l-8-3Zm-4 9 3 3 5-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 17H2L12 3Zm0 6v4m0 3v.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="top-inner">
+      <button class="brand" type="button" data-action="home" aria-label="Грифон, на главную">
+        <span class="brand-icon"><svg aria-hidden="true"><use href="#i-feather"/></svg></span>
+        <span><strong>ГРИФОН</strong><small>Дело о ложном сигнале</small></span>
+      </button>
+      <nav aria-label="Навигация игры">
+        <button class="nav-button" type="button" data-action="cases"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>Эпизоды</span></button>
+        <button class="nav-button guide-button" type="button" data-action="guide"><svg aria-hidden="true"><use href="#i-book"/></svg><span>Памятка</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1"></main>
+  <footer class="footer shell">
+    <p>Учебная игра о финансовой безопасности</p>
+    <div class="footer-meta">
+      <span class="release-version">Версия 1</span>
+      <button class="text-button" type="button" data-action="guide">Памятка и источники</button>
+    </div>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-top">
+      <div><span class="eyebrow">Советы Грифона</span><h2 id="guide-title">Если что-то насторожило</h2></div>
+      <form method="dialog"><button type="submit" class="close-button" aria-label="Закрыть памятку"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    </div>
+    <ol class="guide-list">
+      <li><strong>Прерви разговор.</strong> Сохрани при себе коды и пароли. Закрой подозрительную ссылку и отключи демонстрацию экрана, если она включена.</li>
+      <li><strong>Проверь сам.</strong> Позвони знакомому по сохранённому номеру. С банком свяжись по номеру с карты или официального сайта. Ссылки на «Лучи» и интернет-банк бери с сайта Банка России.</li>
+      <li><strong>Сообщи банку.</strong> Если заметил чужое списание или передал данные карты, сразу заблокируй карту и позвони в банк. При чужом переводе попроси зарегистрировать обращение. Если дал удалённый доступ, звони с другого устройства.</li>
+    </ol>
+    <p class="guide-contact">Контакт-центр полевых учреждений <a href="tel:88002004567">8 800 200-45-67</a></p>
+    <div class="guide-links">
+      <a href="https://www.cbr.ru/PSystem/field_offices/" target="_blank" rel="noopener noreferrer">«Лучи» и контакты на сайте Банка России</a>
+      <a href="https://www.cbr.ru/PSystem/field_offices/secur/" target="_blank" rel="noopener noreferrer">Памятка Банка России по безопасности</a>
+      <a href="https://www.cbr.ru/information_security/pmp/15082024/" target="_blank" rel="noopener noreferrer">Как распознать обман с поддельным голосом</a>
+    </div>
+  </dialog>
+  <dialog id="reset" aria-labelledby="reset-title">
+    <div class="dialog-top">
+      <h2 id="reset-title">Начать новое расследование?</h2>
+      <form method="dialog"><button type="submit" class="close-button" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    </div>
+    <p>Результаты текущей игры будут сброшены.</p>
+    <div class="dialog-actions"><form method="dialog"><button type="submit" class="secondary">Отмена</button></form><button class="primary" type="button" data-action="restart-confirm">Начать заново</button></div>
+  </dialog>
+  <noscript><p class="shell">Для игры включи JavaScript в браузере.</p></noscript>
+</body>
+</html>
