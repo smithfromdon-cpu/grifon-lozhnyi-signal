@@ -1,16 +1,22 @@
-import { cases } from './cases.js';
+import { cases } from './cases.js?v=2';
 
 const main = document.querySelector('#main');
 const guide = document.querySelector('#guide');
 const reset = document.querySelector('#reset');
-const storageKey = 'grifon-false-signal-v1';
+const storageKey = 'grifon-false-signal-v2';
+const previousStorageKey = 'grifon-false-signal-v1';
+const previousTotal = 4;
 const total = cases.length;
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const freshGame = () => ({ answers: [], clues: [], stage: 'case' });
 
 function readGame() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    const current = localStorage.getItem(storageKey);
+    const saved = JSON.parse(current ?? localStorage.getItem(previousStorageKey));
+    if (!current && saved?.stage === 'ending' && saved.answers?.length === previousTotal) {
+      saved.stage = 'case';
+    }
     if (Array.isArray(saved?.answers) && saved.answers.length <= total &&
         saved.answers.every((answer, index) => Number.isInteger(answer) && !!cases[index].answers[answer]) &&
         Array.isArray(saved.clues) && saved.clues.every((index) => Number.isInteger(index) && index >= 0 && index < total) &&
@@ -63,15 +69,15 @@ function home() {
     <div class="hero-copy">
       <p class="eyebrow hero-kicker"><span></span> Интерактивный детектив</p>
       <h1 id="view-title" tabindex="-1">ЛОЖНЫЙ<br><em>СИГНАЛ</em></h1>
-      <p class="hero-description">До включения маяка несколько минут. В городском чате паника, а по телефону говорит кто-то с голосом твоего друга. Расследуй четыре эпизода вместе с Грифоном.</p>
+      <p class="hero-description">До включения маяка несколько минут. В городском чате паника, а по телефону говорит кто-то с голосом твоего друга. Расследуй семь эпизодов вместе с Грифоном.</p>
       <p class="hero-byline">Автор проекта — <strong>Руслан Кузнецов</strong></p>
       <div class="hero-actions"><button type="button" class="primary" data-action="play">${icon('play')}${playLabel()}</button>
-      <span class="duration">${icon('clock')} ≈ 5 минут</span></div>
+      <span class="duration">${icon('clock')} ≈ 6–8 минут</span></div>
     </div>
     <div class="hero-caption"><span></span><div><strong>ГРИФОН</strong><small>Твой напарник</small></div></div>
   </section>
   <section class="chapters" aria-labelledby="chapters-title">
-    <div class="section-heading"><h2 id="chapters-title" tabindex="-1">Эпизоды расследования</h2><span>${played ? `Пройдено ${played} из ${total}` : '4 эпизода'}</span></div>
+    <div class="section-heading"><h2 id="chapters-title" tabindex="-1">Эпизоды расследования</h2><span>${played ? `Пройдено ${played} из ${total}` : `${total} эпизодов`}</span></div>
     <ol class="chapter-grid">
       ${cases.map((item, index) => `<li class="chapter-card">
         <span class="chapter-icon">${icon(item.icon)}</span>
@@ -143,10 +149,10 @@ function feedback(item, answer, index) {
 
 function ending() {
   const correct = score();
-  const title = correct === total ? 'Маяк зажжён' : correct >= 2 ? 'Сигнал принят' : 'Грифон прикрыл тебя';
+  const title = correct === total ? 'Маяк зажжён' : correct >= Math.ceil(total / 2) ? 'Сигнал принят' : 'Грифон прикрыл тебя';
   const summary = correct === total
-    ? 'Ты защитил Мишу, предупредил городской чат и вовремя помог Лере. С первым лучом маяка Грифон передаёт тебе рацию. Следующее дежурство твоё.'
-    : correct >= 2
+    ? 'Ты помог Мише и Лере остановить обман и распознал настоящий платёж. Грифон передаёт тебе рацию. Следующее дежурство твоё.'
+    : correct >= Math.ceil(total / 2)
       ? 'Вы с Грифоном предупредили участников фестиваля, и маяк всё-таки зажёгся. Грифон просит тебя разобрать перехваченные эпизоды перед следующим дежурством.'
       : 'Грифон помог остановить рискованные действия, и фестиваль начался. Когда над бухтой вспыхнул маяк, он оставил тебе свой журнал. По нему можно подготовиться к новому дежурству.';
   return `<section class="hero finale" aria-labelledby="view-title">
